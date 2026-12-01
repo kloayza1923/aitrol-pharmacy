@@ -2,6 +2,8 @@
 
 Servicio independiente de AITROL para operación e inteligencia farmacéutica. Contiene la experiencia presentada a Siegfried: indicadores de despacho, análisis por servicio, medicamento, zona, médico, especialidad, edad y diagnóstico, análisis de recetas, despacho, kardex y configuración comercial.
 
+El acceso se habilita por usuario desde AITROL Panel. Cuando el servicio `aitrol-pharmacy` está activo, aparece “AITROL Pharmacy” en el selector de sistemas de AITROL Express y el ingreso utiliza un ticket SSO de un solo uso.
+
 ## Estructura
 
 - `backend/`: API FastAPI y persistencia SQLite propia.

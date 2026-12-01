@@ -1,7 +1,9 @@
-const pharmacyUser = {
-  first_name: 'Equipo',
-  last_name: 'Siegfried',
-  email: 'farmacia@aitrol.ec',
+const readUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem('aitrol-pharmacy-user'));
+  } catch {
+    return null;
+  }
 };
 
-export const useAuth = () => ({ user: pharmacyUser });
+export const useAuth = () => ({ user: readUser() });

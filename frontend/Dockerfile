@@ -5,6 +5,8 @@ RUN npm ci
 COPY frontend/ .
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
+ARG VITE_MIDDLEWARE_URL=https://express.aitrol.app/middleware
+ENV VITE_MIDDLEWARE_URL=$VITE_MIDDLEWARE_URL
 RUN npm run build
 
 FROM nginx:1.27-alpine

@@ -9,6 +9,7 @@ services:
     environment:
       DATABASE_PATH: /data/aitrol_pharmacy.db
       CORS_ORIGINS: ${CORS_ORIGINS:-https://farmacia.aitrol.app}
+      SSO_SHARED_SECRET: ${SSO_SHARED_SECRET:-change-me-with-at-least-32-random-characters}
     volumes:
       - pharmacy_data:/data
     expose:
@@ -26,6 +27,7 @@ services:
       dockerfile: frontend/Dockerfile
       args:
         VITE_API_URL: ""
+        VITE_MIDDLEWARE_URL: ${VITE_MIDDLEWARE_URL:-https://express.aitrol.app/middleware}
     restart: unless-stopped
     depends_on:
       backend:

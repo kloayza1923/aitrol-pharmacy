@@ -2,12 +2,13 @@ import io
 import json
 import os
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from jose import JWTError, jwt
 from pydantic import BaseModel, Field
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
@@ -39,9 +40,34 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+SSO_SECRET = os.getenv("SSO_SHARED_SECRET", "change-me-with-at-least-32-random-characters")
+
+
+@app.middleware("http")
+async def require_pharmacy_session(request, call_next):
+    if request.url.path.startswith("/api/v1/") and request.url.path != "/api/v1/auth/sso/exchange":
+        authorization = request.headers.get("Authorization", "")
+        if not authorization.startswith("Bearer "):
+            return Response(content='{"detail":"Sesión requerida"}', status_code=401, media_type="application/json")
+        try:
+            jwt.decode(
+                authorization.removeprefix("Bearer ").strip(),
+                SSO_SECRET,
+                algorithms=["HS256"],
+                audience="aitrol-pharmacy-api",
+                issuer="aitrol-pharmacy",
+            )
+        except JWTError:
+            return Response(content='{"detail":"Sesión inválida"}', status_code=401, media_type="application/json")
+    return await call_next(request)
+
 
 class ProfileUpdate(BaseModel):
     porcentaje_ganancia: Decimal = Field(ge=0, le=100, decimal_places=2)
+
+
+class SsoAssertion(BaseModel):
+    assertion: str = Field(min_length=20)
 
 
 class StockEntry(BaseModel):
@@ -89,6 +115,35 @@ def dispatch_row(db, dispatch_id: int) -> dict:
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "aitrol-pharmacy"}
+
+
+@app.post("/api/v1/auth/sso/exchange")
+def exchange_sso(payload: SsoAssertion):
+    try:
+        identity = jwt.decode(
+            payload.assertion,
+            SSO_SECRET,
+            algorithms=["HS256"],
+            audience="aitrol-pharmacy",
+            issuer="aitrol-middelware",
+        )
+    except JWTError as error:
+        raise HTTPException(401, "Aserción SSO inválida") from error
+    now = datetime.now(timezone.utc)
+    expires_in = 8 * 60 * 60
+    access_token = jwt.encode({
+        "iss": "aitrol-pharmacy", "aud": "aitrol-pharmacy-api", "sub": identity["sub"],
+        "email": identity["email"], "first_name": identity.get("first_name"),
+        "last_name": identity.get("last_name"), "iat": now, "exp": now + timedelta(seconds=expires_in),
+    }, SSO_SECRET, algorithm="HS256")
+    return {
+        "access_token": access_token,
+        "expires_in": expires_in,
+        "user": {
+            "email": identity["email"], "first_name": identity.get("first_name"),
+            "last_name": identity.get("last_name"),
+        },
+    }
 
 
 @app.get("/api/v1/pharmacy/profile")
