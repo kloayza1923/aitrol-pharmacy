@@ -1,0 +1,226 @@
+.dn-pharmacy-scatter {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+}
+
+.dn-pharmacy-scatter-legend {
+    color: var(--dn-muted);
+    font-size: .85rem;
+}
+
+.dn-pharmacy-scatter-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.dn-pharmacy-scatter-chart,
+.dn-pharmacy-scatter-detail {
+    min-width: 0;
+    border: 1px solid var(--dn-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--dn-primary) 2%, var(--dn-surface));
+}
+
+.dn-pharmacy-scatter-chart {
+    position: relative;
+    padding: 26px 26px 52px 64px;
+    color: var(--dn-text);
+}
+
+.dn-pharmacy-scatter-plot {
+    position: relative;
+    height: clamp(200px, 34vw, 290px);
+    border-left: 1px solid var(--dn-muted);
+    border-bottom: 1px solid var(--dn-muted);
+    isolation: isolate;
+}
+
+.dn-pharmacy-scatter-axis-y,
+.dn-pharmacy-scatter-axis-x {
+    position: absolute;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.dn-pharmacy-scatter-axis-y {
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+}
+
+.dn-pharmacy-scatter-axis-x {
+    right: 26px;
+    bottom: 10px;
+    left: 64px;
+    text-align: center;
+}
+
+.dn-pharmacy-scatter-tick-x,
+.dn-pharmacy-scatter-tick-y {
+    position: absolute;
+    color: var(--dn-muted);
+    font-size: .7rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.dn-pharmacy-scatter-tick-x {
+    inset-block: 0;
+    left: var(--scatter-tick);
+    border-left: 1px solid var(--dn-border);
+}
+
+.dn-pharmacy-scatter-tick-x span {
+    position: absolute;
+    top: calc(100% + 12px);
+    transform: translateX(-50%);
+}
+
+.dn-pharmacy-scatter-tick-y {
+    inset-inline: 0;
+    bottom: var(--scatter-tick);
+    border-top: 1px solid var(--dn-border);
+}
+
+.dn-pharmacy-scatter-tick-y span {
+    position: absolute;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+}
+
+.dn-pharmacy-scatter-plot [data-origin="true"] {
+    border-color: transparent;
+}
+
+.dn-pharmacy-scatter-point {
+    position: absolute;
+    z-index: 1;
+    bottom: var(--scatter-y);
+    left: var(--scatter-x);
+    transform: translate(-50%, 50%);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: .75rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-pharmacy-scatter-point::before {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--dn-primary);
+    border-radius: inherit;
+    background: var(--dn-primary);
+    content: '';
+}
+
+.dn-pharmacy-scatter-point:empty::before {
+    inset: 9px;
+}
+
+.dn-pharmacy-scatter-point span {
+    z-index: 1;
+}
+
+.dn-pharmacy-scatter-point[aria-pressed="true"] {
+    z-index: 2;
+    outline: 2px solid var(--dn-primary);
+    outline-offset: 1px;
+}
+
+.dn-pharmacy-scatter-point[data-highlight="true"] {
+    z-index: 3;
+    outline: 2px solid #b87117;
+    outline-offset: 1px;
+}
+
+.dn-pharmacy-scatter-point[data-highlight="true"]::before {
+    border-color: #9a5711;
+    background: #9a5711;
+}
+
+.dn-pharmacy-scatter-point:focus-visible {
+    z-index: 4;
+    outline: 3px solid var(--dn-primary);
+    outline-offset: 3px;
+}
+
+.dn-pharmacy-scatter-detail {
+    display: grid;
+    padding: 14px;
+    gap: 10px;
+}
+
+.dn-pharmacy-scatter-detail select {
+    font-size: .87rem;
+}
+
+.dn-pharmacy-scatter-doctors {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+    list-style: none;
+}
+
+.dn-pharmacy-scatter-doctors li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--dn-border);
+    border-radius: 8px;
+    background: var(--dn-surface);
+    color: var(--dn-text);
+    font-size: .85rem;
+}
+
+.dn-pharmacy-scatter-doctors li strong {
+    flex: 0 0 auto;
+    color: #047857;
+}
+
+.dn-pharmacy-scatter-doctors li[aria-current="true"] {
+    border-color: #b87117;
+    font-weight: 700;
+}
+
+.dn-pharmacy-scatter-detail .dn-pharmacy-pagination {
+    margin-top: 0;
+}
+
+@media (max-width: 850px) {
+    .dn-pharmacy-scatter-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 460px) {
+    .dn-pharmacy-scatter-chart {
+        padding-inline: 52px 18px;
+    }
+
+    .dn-pharmacy-scatter-axis-x {
+        right: 18px;
+        left: 52px;
+    }
+
+    .dn-pharmacy-scatter-axis-y {
+        left: 6px;
+    }
+}

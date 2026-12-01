@@ -1,0 +1,43 @@
+name: aitrol-pharmacy
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/aitrol_pharmacy.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://farmacia.aitrol.app}
+    volumes:
+      - pharmacy_data:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: ""
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PHARMACY_PORT:-8091}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pharmacy_data:
+    name: aitrol_pharmacy_data

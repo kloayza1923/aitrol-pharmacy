@@ -1,0 +1,102 @@
+.dn-pharmacy-single-filter {
+    max-width: 460px;
+    margin-block: 14px;
+}
+
+.dn-pharmacy-age-chart {
+    --dn-age-height: 174px;
+}
+
+.dn-pharmacy-age-plot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.dn-pharmacy-age-ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--dn-age-height);
+    color: var(--dn-muted);
+    font-size: .76rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-pharmacy-age-columns {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.dn-pharmacy-age-columns li {
+    min-width: 0;
+}
+
+.dn-pharmacy-age-columns li > span {
+    display: block;
+    padding: 8px 1px 0;
+    color: var(--dn-text);
+    font-size: .8rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.dn-pharmacy-age-columns li > small {
+    display: block;
+    padding-top: 3px;
+    color: #047857;
+    font-size: .68rem;
+    font-weight: 750;
+}
+
+.dn-pharmacy-age-track {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: var(--dn-age-height);
+    border-bottom: 1px solid var(--dn-border);
+    background: repeating-linear-gradient(
+        to top,
+        var(--dn-border) 0 1px,
+        transparent 1px 25%
+    );
+}
+
+.dn-pharmacy-age-track strong {
+    position: absolute;
+    bottom: min(calc(var(--dn-age-value) + 5px), calc(100% - 15px));
+    z-index: 1;
+    padding: 0 3px;
+    border-radius: 3px;
+    background: var(--dn-surface);
+    color: var(--dn-text);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-pharmacy-age-bar {
+    position: absolute;
+    bottom: 0;
+    width: min(56px, 62%);
+    height: var(--dn-age-value);
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, #0284c7, var(--dn-primary));
+}
+
+@media (max-width: 600px) {
+    .dn-pharmacy-age-chart {
+        --dn-age-height: 132px;
+    }
+
+    .dn-pharmacy-age-columns li > span {
+        font-size: .67rem;
+    }
+}

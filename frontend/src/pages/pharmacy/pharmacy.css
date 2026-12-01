@@ -1,0 +1,334 @@
+.dn-pharmacy .dn-page-button,
+.dn-pharmacy h2,
+.dn-pharmacy-field > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dn-pharmacy .dn-page-button {
+    width: fit-content;
+    text-decoration: none;
+}
+
+.dn-pharmacy-period,
+.dn-pharmacy-filters {
+    display: grid;
+    gap: 16px;
+    align-items: end;
+    padding: 18px 22px;
+}
+
+.dn-pharmacy-period {
+    grid-template-columns: auto minmax(180px, 230px) 1fr;
+    align-items: center;
+}
+
+.dn-pharmacy-period.demo {
+    grid-template-columns: auto 1fr;
+}
+
+.dn-pharmacy-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.dn-pharmacy-source button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--dn-border);
+    border-radius: 10px;
+    background: var(--dn-surface);
+    color: var(--dn-text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+}
+
+.dn-pharmacy-source button[aria-pressed="true"] {
+    border-color: var(--dn-primary);
+    background: var(--dn-primary);
+    color: #fff;
+}
+
+.dn-pharmacy-period .dn-pharmacy-demo-notice {
+    padding: 10px 12px;
+    border: 1px solid var(--dn-border);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--dn-primary) 9%, var(--dn-surface));
+    color: var(--dn-text);
+    margin: 0;
+}
+
+.dn-pharmacy-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dn-pharmacy-field {
+    display: grid;
+    gap: 8px;
+    font-weight: 650;
+}
+
+.dn-pharmacy-field input,
+.dn-pharmacy-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 11px;
+    border: 1px solid var(--dn-border);
+    border-radius: 10px;
+    background: var(--dn-surface);
+    color: var(--dn-text);
+    font: inherit;
+}
+
+.dn-pharmacy-field input:focus-visible,
+.dn-pharmacy-field select:focus-visible {
+    outline: 2px solid var(--dn-primary);
+    outline-offset: 2px;
+}
+
+.dn-pharmacy-period p,
+.dn-pharmacy-empty,
+.dn-pharmacy-results-head span,
+.dn-pharmacy-ranking small {
+    color: var(--dn-muted);
+}
+
+.dn-pharmacy-analysis {
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+}
+
+.dn-pharmacy .dn-pharmacy-analytics-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow: visible;
+}
+
+.dn-pharmacy .dn-pharmacy-analytics-tabs button {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.dn-pharmacy-analytics-tabs button svg {
+    flex-shrink: 0;
+}
+
+.dn-pharmacy .dn-pharmacy-metric,
+.dn-pharmacy .dn-pharmacy-analytics-tabs {
+    border-color: var(--dn-border);
+    background: var(--dn-surface);
+}
+
+.dn-pharmacy-metric[hidden] {
+    display: none;
+}
+
+.dn-pharmacy-profile {
+    padding: 20px 22px;
+}
+
+.dn-pharmacy-commercial {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(190px, 260px) auto;
+    align-items: end;
+    gap: 18px;
+    margin: 4px 0 20px;
+    padding: 18px;
+    border: 1px solid var(--dn-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--dn-primary) 4%, var(--dn-surface));
+}
+
+.dn-pharmacy-commercial h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+}
+
+.dn-pharmacy-commercial p {
+    margin: 7px 0 0;
+    color: var(--dn-muted);
+    font-size: .88rem;
+}
+
+.dn-pharmacy-percent-input {
+    position: relative;
+}
+
+.dn-pharmacy-percent-input input {
+    padding-right: 36px;
+}
+
+.dn-pharmacy-percent-input > span {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    color: var(--dn-muted);
+    font-weight: 800;
+}
+
+.dn-pharmacy-profile-message {
+    margin: 0 0 16px;
+    font-weight: 700;
+}
+
+.dn-pharmacy-profile-message.success { color: #047857; }
+.dn-pharmacy-profile-message.error { color: #b91c1c; }
+
+.dn-pharmacy-explorer-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-block: 16px;
+}
+
+.dn-pharmacy h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.dn-pharmacy-profile h2 svg {
+    flex-shrink: 0;
+    color: var(--dn-primary);
+}
+
+.dn-pharmacy-ranking {
+    display: grid;
+    gap: 15px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dn-pharmacy-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: var(--dn-muted);
+    font-size: .85rem;
+}
+
+.dn-pharmacy-pagination button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.dn-pharmacy-ranking li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dn-pharmacy-ranking li > div:first-child {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.dn-pharmacy-ranking-metrics {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 2px;
+    text-align: right;
+}
+
+.dn-pharmacy-ranking-metrics small {
+    color: #047857;
+    font-weight: 750;
+}
+
+.dn-pharmacy-bar {
+    height: 7px;
+    margin-top: 7px;
+    background: var(--dn-border);
+    border-radius: 8px;
+}
+
+.dn-pharmacy-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--dn-primary);
+}
+
+.dn-pharmacy-results {
+    overflow: hidden;
+}
+
+.dn-pharmacy-results-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.dn-pharmacy-results-head,
+.dn-pharmacy-results .dn-pharmacy-empty {
+    padding: 18px 22px;
+}
+
+.dn-pharmacy-table-wrap {
+    overflow-x: auto;
+}
+
+.dn-pharmacy-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 850px;
+    text-align: left;
+}
+
+.dn-pharmacy-table th,
+.dn-pharmacy-table td {
+    padding: 13px;
+    border-top: 1px solid var(--dn-border);
+}
+
+.dn-pharmacy-table th {
+    background: color-mix(in srgb, var(--dn-primary) 5%, var(--dn-surface));
+}
+
+.dn-pharmacy-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.dn-pharmacy-info dt {
+    color: var(--dn-muted);
+    font-size: .9rem;
+}
+
+.dn-pharmacy-info dd {
+    margin: 4px 0 0;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+    .dn-pharmacy-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dn-pharmacy-period { grid-template-columns: 1fr 1fr; }
+    .dn-pharmacy .dn-pharmacy-analytics-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dn-pharmacy-commercial { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+    .dn-pharmacy-period,
+    .dn-pharmacy-period.demo,
+    .dn-pharmacy-explorer-filters,
+    .dn-pharmacy-filters { grid-template-columns: 1fr; }
+    .dn-pharmacy-commercial { grid-template-columns: 1fr; }
+    .dn-pharmacy .dn-pharmacy-analytics-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

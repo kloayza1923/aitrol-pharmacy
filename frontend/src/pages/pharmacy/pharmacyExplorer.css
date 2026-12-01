@@ -1,0 +1,253 @@
+.dn-pharmacy-service-chart {
+    border: 1px solid var(--dn-border);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--dn-primary) 3%, var(--dn-surface));
+    margin: 16px 0 0;
+    padding: 18px;
+}
+
+.dn-pharmacy-service-chart figcaption,
+.dn-pharmacy-chart-scale {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dn-pharmacy-service-chart figcaption {
+    flex-wrap: wrap;
+    color: var(--dn-text);
+}
+
+.dn-pharmacy-service-chart figcaption > span {
+    color: var(--dn-primary);
+    font-weight: 700;
+}
+
+.dn-pharmacy-chart-scale {
+    border-bottom: 1px solid var(--dn-border);
+    margin-top: 16px;
+    padding-bottom: 6px;
+    color: var(--dn-muted);
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-pharmacy-service-chart .dn-pharmacy-bar {
+    height: 11px;
+    background: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(25% - 1px),
+        var(--dn-border) calc(25% - 1px),
+        var(--dn-border) 25%
+    ), color-mix(in srgb, var(--dn-primary) 8%, var(--dn-surface));
+}
+
+.dn-pharmacy-service-chart .dn-pharmacy-bar > span {
+    background: linear-gradient(90deg, var(--dn-primary), #0284c7);
+    transition: width .18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dn-pharmacy-service-chart .dn-pharmacy-bar > span {
+        transition: none;
+    }
+}
+.dn-pharmacy-doctor-filter {
+    max-width: 460px;
+}
+
+.dn-pharmacy-views {
+    margin-bottom: 16px;
+}
+
+.dn-pharmacy-trend {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 2.2fr) minmax(208px, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.dn-pharmacy-trend-metric {
+    margin-bottom: 8px;
+}
+
+.dn-pharmacy-trend .dn-analytics-chart-wrap,
+.dn-pharmacy-trend-table {
+    border: 1px solid var(--dn-border);
+    border-radius: 12px;
+    background: var(--dn-surface);
+}
+
+.dn-pharmacy-trend-table {
+    border-spacing: 0;
+    font-size: .85rem;
+    text-align: left;
+    width: 100%;
+}
+
+.dn-pharmacy-trend-table caption {
+    padding: 0 0 10px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.dn-pharmacy-trend-table th,
+.dn-pharmacy-trend-table td {
+    border-bottom: 1px solid var(--dn-border);
+    padding: 8px 10px;
+}
+
+.dn-pharmacy-trend-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.dn-pharmacy-trend-table thead th:last-child,
+.dn-pharmacy-trend-table td {
+    text-align: right;
+}
+
+.dn-pharmacy-heatmap-legend,
+.dn-pharmacy-heatmap-pages,
+.dn-pharmacy-heatmap-scale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+.dn-pharmacy-heatmap-legend {
+    justify-content: space-between;
+    font-weight: 700;
+}
+
+.dn-pharmacy-heatmap-scale i {
+    width: 82px;
+    height: 10px;
+    border: 1px solid var(--dn-border);
+    border-radius: 10px;
+    background: linear-gradient(90deg, #eef5ff, #1249a4);
+}
+
+.dn-pharmacy-heatmap table {
+    table-layout: fixed;
+    width: 100%;
+    margin-top: 12px;
+    border-spacing: 4px;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: .85rem;
+}
+
+.dn-pharmacy-heatmap th:first-child {
+    width: 36%;
+    text-align: left;
+}
+
+.dn-pharmacy-heatmap td button,
+.dn-pharmacy-heatmap-missing {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 42px;
+    border-radius: 7px;
+}
+
+.dn-pharmacy-heatmap td button {
+    border: 1px solid transparent;
+    background: color-mix(in srgb, #1249a4 var(--dn-heat), #eef5ff);
+    color: #142c4a;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.dn-pharmacy-heatmap td button small {
+    display: block;
+    margin-top: 2px;
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.dn-pharmacy-heatmap td button.strong {
+    color: #fff;
+}
+
+.dn-pharmacy-heatmap td button:focus-visible {
+    outline: 2px solid var(--dn-primary);
+    outline-offset: 2px;
+}
+
+.dn-pharmacy-heatmap-missing {
+    background: color-mix(in srgb, var(--dn-muted) 8%, var(--dn-surface));
+    color: var(--dn-muted);
+}
+
+@media (max-width: 900px) {
+    .dn-pharmacy-trend {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+.dn-pharmacy-profit {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid var(--dn-border);
+    border-radius: 12px;
+    background: var(--dn-surface);
+}
+
+.dn-pharmacy-profit > :is(h3, p) {
+    margin: 0;
+}
+
+.dn-pharmacy-profit > h3 {
+    font-size: 1rem;
+}
+
+.dn-pharmacy-profit-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 420px;
+}
+
+.dn-pharmacy-profit-leader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--dn-primary) 9%, var(--dn-surface));
+}
+
+.dn-pharmacy-profit-leader strong:last-child {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-pharmacy-profit-scroll {
+    overflow-x: auto;
+}
+
+.dn-pharmacy-profit table {
+    min-width: 410px;
+}
+
+.dn-pharmacy-profit thead th:not(:first-child) {
+    text-align: right;
+}
+
+.dn-pharmacy-profit td small {
+    display: block;
+    color: var(--dn-muted);
+}
+
+.dn-pharmacy-profit > button {
+    justify-self: start;
+}
